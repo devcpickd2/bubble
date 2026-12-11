@@ -1,0 +1,73 @@
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="card">
+            <h5 class="card-header">Approval Data Release Packing</h5>
+            <div class="card-body">
+                <form method="POST" action="<?= site_url('retain_sample_report_spv/update'); ?>" enctype="multipart/form-data">
+                    <input type="hidden" name="uuid" value="<?= $data->uuid ?>">
+
+                    <div class="row">
+                        <!-- Kolom Kiri -->
+                        <div class="col-md-12">
+
+                            <div class="mb-3">
+                                <label for="supervisor" class="form-label">Supervisor</label>
+                                <select class="form-select" id="supervisor" name="supervisor">
+                                    <option value="Yonada Khairunnisa" <?= isset($data->supervisor) && $data->supervisor == 'Yonada Khairunnisa' ? 'selected' : ''; ?>>Yonada Khairunnisa
+                                    </option>
+                                </select>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label for="paraf_supervisor" class="form-label">Paraf Supervisor</label>
+                                <select class="form-select" id="paraf_supervisor" name="paraf_supervisor">
+                                    <option value="✔" <?= isset($data->paraf_supervisor) && $data->paraf_supervisor == '✔' ? 'selected' : ''; ?>>✔ (Sudah Paraf)</option>
+                                    <option value="✘" <?= isset($data->paraf_supervisor) && $data->paraf_supervisor == '✘' ? 'selected' : ''; ?>>✘ (Belum Paraf)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary"><i class="bx bx-save"></i> Update</button>
+                        <a href="<?= base_url('retain_sample_report_spv') ?>" class="btn btn-danger"><i class="bx bx-x"></i>
+                            Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let inputs = document.querySelectorAll("input");
+        let selects = document.querySelectorAll("select");
+
+        // Update preview when input values change
+        inputs.forEach(input => {
+            input.addEventListener("input", function () {
+                let targetId = "preview_" + input.name;
+                let targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.innerText = input.value;
+                }
+            });
+        });
+
+        // Update preview when select options change
+        selects.forEach(select => {
+            select.addEventListener("change", function () {
+                let targetId = "preview_" + select.name;
+                let targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.innerText = select.options[select.selectedIndex].text;
+                }
+            });
+        });
+    });
+</script>

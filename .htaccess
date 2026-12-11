@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Kalau request menuju folder assets → jangan di-redirect ke index.php
+    RewriteCond %{REQUEST_URI} ^/cb-form/assets/ [NC]
+    RewriteRule .* - [L]
+
+    # Default CI3 rewrite
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>

@@ -1,0 +1,448 @@
+/* =========================================================
+   TRACEABILITY - tema Bubble (teal/mint + kaca)
+   Memakai token dari style.css: --cb-*, --shell-*, --page-gap
+   Nama class sama dengan versi lilac, jadi HTML tidak perlu diubah.
+   ========================================================= */
+
+/* ---------- Container & variabel ---------- */
+.container.container-traceability {
+  --c-primary: var(--cb-primary);
+  --c-primary-dark: var(--cb-primary-dark);
+  --c-primary-light: var(--cb-primary-light);
+  --c-danger: #d93f55;
+  --c-danger-soft: #fdecef;
+  --c-success: #14915f;
+  --c-success-soft: #e4f6ee;
+  --c-ink: var(--cb-ink);
+  --c-ink-soft: var(--cb-text);
+  --c-ink-faint: var(--cb-muted);
+  --c-line: rgba(15, 157, 154, .18);
+  --c-bg: var(--cb-tint-soft);
+  --c-card: var(--cb-glass);
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 10px;
+  --sh-sm: 0 2px 8px rgba(18, 48, 74, .06);
+  --sh-md: var(--cb-shadow);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--page-gap) 1.5rem 0;   /* sama dengan halaman form lain: atas = --page-gap, sisi = 1.5rem */
+  float: none;
+  color: var(--c-ink-soft);
+  font-variant-numeric: tabular-nums;
+  contain: inline-size;
+}
+.container-traceability * { box-sizing: border-box; }
+
+/* kaca: dipakai bersama oleh semua kartu */
+.container-traceability .search-card,
+.container-traceability .trace-card,
+.container-traceability .tr-section,
+.container-traceability .tr-toolbar {
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+/* permukaan kartu utama */
+.container-traceability .search-card,
+.container-traceability .trace-card,
+.container-traceability .tr-section {
+  background: var(--cb-glass);
+  border: 1px solid var(--cb-glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+}
+
+/* ---------- Header halaman (hero mint seperti topbar/sidebar) ---------- */
+.container-traceability .page-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: var(--page-gap); padding: 12px 18px;
+  background: var(--shell-bg-h);
+  border: 1px solid var(--shell-border);
+  border-radius: 16px;
+  box-shadow: var(--shell-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.container-traceability .page-head-icon {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 12px;
+  color: var(--cb-primary-dark); font-size: 24px;
+  box-shadow: 0 4px 12px rgba(8, 70, 76, .22);
+}
+.container-traceability .page-title {
+  margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2;
+  letter-spacing: -.01em; color: #fff;
+}
+.container-traceability .page-subtitle { margin: 2px 0 0; color: var(--shell-text-soft); font-size: 12.5px; }
+
+/* toggle Aktual / Audit di header */
+.container-traceability .page-head .btn-group {
+  margin: 0 0 0 auto; padding: 3px; gap: 3px;
+  background: rgba(255, 255, 255, .18); border-radius: 12px;
+}
+.container-traceability .page-head .btn-group .btn { height: 32px; padding: 0 16px; font-size: 13px; }
+.container-traceability .btn-outline-primary { background: transparent; color: #fff; }
+.container-traceability .btn-outline-primary:hover { background: rgba(255, 255, 255, .22); }
+
+/* ---------- Kartu pencarian ---------- */
+.container-traceability .search-card {
+  position: relative; overflow: hidden;
+  margin-bottom: var(--page-gap); padding: 28px 30px;
+}
+.container-traceability .search-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--cb-sun), var(--cb-primary) 55%, var(--cb-coral));
+}
+.container-traceability .search-grid {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .9fr) auto;
+  gap: 18px; align-items: end;
+}
+.container-traceability .search-grid .form-group,
+.container-traceability .search-grid .form-group-actions { margin: 0; padding: 0; min-width: 0; }
+.container-traceability .form-label { display: block; margin: 0 0 8px; color: var(--cb-ink); font-size: 13px; font-weight: 700; }
+
+.container-traceability .form-control {
+  width: 100%; height: 42px; padding: 0 14px;
+  background: rgba(255, 255, 255, .92); border: 1px solid var(--cb-border); border-radius: var(--r-sm);
+  color: var(--cb-text); font-size: 13.5px; box-shadow: none;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.container-traceability .form-control::placeholder { color: #A5B8C4; }
+.container-traceability .form-control:hover { border-color: var(--cb-primary-light); }
+.container-traceability .form-control:focus {
+  outline: none; background: #fff; border-color: var(--cb-primary);
+  box-shadow: 0 0 0 3px rgba(15, 157, 154, .18);
+}
+.container-traceability .input-icon { position: relative; }
+.container-traceability .input-icon > i {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  color: var(--cb-primary); font-size: 18px; pointer-events: none;
+}
+.container-traceability .input-icon .form-control { height: 48px; padding-left: 42px; font-size: 14px; }
+
+/* ---------- Tombol ---------- */
+.container-traceability .tr-actions,
+.container-traceability .btn-group { display: flex; gap: 10px; margin: 0; }
+.container-traceability .btn {
+  height: 42px; margin: 0; padding: 0 20px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 0; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+}
+.container-traceability .search-grid .btn { height: 48px; padding: 0 28px; font-size: 14px; }
+.container-traceability .btn:focus-visible { outline: 3px solid rgba(15, 157, 154, .35); outline-offset: 2px; }
+
+.container-traceability .btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--cb-primary), var(--cb-primary-light));
+  box-shadow: 0 6px 14px rgba(15, 157, 154, .28);
+}
+.container-traceability .btn-secondary {
+  color: #35566E; background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--cb-border); box-shadow: none;
+}
+.container-traceability .btn-secondary:hover { color: var(--cb-ink); background: var(--cb-tint-soft); border-color: var(--cb-primary-light); }
+
+/* tombol ikon kotak: hapus & excel */
+.container-traceability .btn-danger,
+.container-traceability .btn-excel { width: 36px; height: 36px; padding: 0; }
+.container-traceability .btn-danger { background: var(--c-danger-soft); color: var(--c-danger); }
+.container-traceability .btn-danger:hover { background: var(--c-danger); color: #fff; }
+.container-traceability .btn-excel { background: var(--c-success-soft); color: var(--c-success); }
+.container-traceability .btn-excel:hover { background: var(--c-success); color: #fff; }
+.container-traceability .tr-pdf-form { margin: 0; }
+.container-traceability .tr-btns { display: flex; align-items: center; gap: 8px; }
+
+/* ukuran ikon tombol (.btn i dibaca terakhir, jadi menang atas .btn-excel i bila elemen punya keduanya) */
+.container-traceability .btn-excel i { font-size: 20px; }
+.container-traceability .btn i { font-size: 18px; }
+
+/* ---------- Catatan, status kosong, error ---------- */
+.container-traceability .traceability-note {
+  max-width: 620px; margin: 26px auto 0; padding: 24px 20px 8px;
+  text-align: center; border-top: 1px dashed var(--c-line);
+  color: var(--cb-text); font-size: 13.5px; line-height: 1.6;
+}
+.container-traceability .traceability-note-icon {
+  width: 54px; height: 54px; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cb-tint); border: 1px solid var(--cb-border); border-radius: 50%;
+  color: var(--cb-primary); font-size: 26px;
+  box-shadow: 0 0 0 6px rgba(94, 234, 212, .18);
+}
+.container-traceability .traceability-note strong { display: block; margin-bottom: 4px; color: var(--cb-ink); font-size: 14.5px; font-weight: 800; }
+.container-traceability .traceability-note small {
+  display: inline-block; margin-top: 12px; padding: 6px 14px;
+  background: var(--cb-tint-soft); border: 1px dashed #B7D8DD; border-radius: 999px; color: var(--cb-muted);
+}
+
+.container-traceability .alert-error {
+  display: flex; gap: 10px; align-items: center; margin-bottom: 20px; padding: 14px 18px;
+  background: var(--c-danger-soft); border: 1px solid #f6c5cd; border-radius: var(--r-md);
+  color: var(--c-danger); font-size: 14px; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(18, 48, 74, .08);
+}
+.container-traceability .alert-error i { font-size: 20px; }
+.container-traceability .tr-empty {
+  display: flex; align-items: center; gap: 14px; padding: 20px 22px;
+  background: var(--cb-tint-soft); border: 1px dashed #B7D8DD; border-radius: var(--r-md);
+  color: var(--cb-text); font-size: 13px;
+}
+.container-traceability .tr-empty > i { color: var(--cb-primary); font-size: 24px; }
+.container-traceability .tr-empty-inline { padding: 22px; text-align: center; color: var(--cb-muted); font-size: 13px; }
+
+#traceability-loading { padding: 28px 0; text-align: center; color: var(--cb-primary-dark); font-weight: 600; }
+#traceability-loading i { color: var(--cb-primary); }
+
+/* ---------- Judul hasil (dengan garis aksen khas Bubble) ---------- */
+.container-traceability .result-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.container-traceability .result-title { font-size: 18px; font-weight: 800; color: var(--cb-ink); }
+.container-traceability .tr-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px 20px; margin-bottom: 16px;
+}
+.container-traceability .tr-head-title {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--cb-ink); font-size: 16px; font-weight: 800; letter-spacing: .4px;
+}
+.container-traceability .tr-head-title::before {
+  content: ""; flex: 0 0 auto; width: 5px; height: 22px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--cb-sun), var(--cb-primary));
+}
+.container-traceability .tr-head .dataTables_paginate { float: none !important; margin: 0 !important; padding: 0 !important; text-align: right !important; }
+
+/* ---------- Kartu hasil utama ---------- */
+.container-traceability .trace-card { min-width: 0; max-width: 100%; overflow: hidden; }
+.container-traceability .trace-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding: 26px 30px;
+  background: var(--shell-bg-h);
+  border-bottom: 2px solid var(--shell-accent);
+}
+.container-traceability .trace-form-title { margin-bottom: 4px; color: var(--shell-accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.container-traceability .trace-form-name { margin-bottom: 8px; color: #fff; font-size: 21px; font-weight: 800; }
+.container-traceability .trace-code { margin-bottom: 12px; color: var(--shell-text-soft); font-size: 14px; }
+.container-traceability .trace-code strong { color: #fff; font-size: 15px; }
+.container-traceability .trace-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.container-traceability .trace-body { padding: 28px 30px 32px; }
+
+.container-traceability .badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px;
+  border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.container-traceability .badge i { font-size: 14px; }
+.container-traceability .badge-primary { background: var(--cb-tint); border: 1px solid var(--cb-border); color: var(--cb-primary-dark); }
+.container-traceability .badge-secondary { background: #eceef4; color: var(--cb-text); }
+.container-traceability .badge-count { background: var(--cb-tint-soft); border: 1px solid var(--cb-border); color: var(--cb-text); }
+/* badge di dalam header mint: tampil putih */
+.container-traceability .trace-header .badge { background: rgba(255, 255, 255, .95); border-color: transparent; color: #17695B; box-shadow: 0 4px 10px rgba(8, 70, 76, .18); }
+
+/* ---------- Grid detail ---------- */
+.container-traceability .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 8px; }
+.container-traceability .detail-item {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, .75); border: 1px solid var(--c-line);
+  border-left: 3px solid var(--cb-primary-light);
+  border-radius: var(--r-md); box-shadow: var(--sh-sm);
+}
+.container-traceability .detail-label { margin-bottom: 5px; color: var(--cb-muted); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.container-traceability .detail-value { color: var(--cb-ink); font-size: 14px; font-weight: 700; word-break: break-word; }
+.container-traceability .section-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 30px 0 14px; color: var(--cb-ink); font-size: 15px; font-weight: 800;
+}
+.container-traceability .section-title::before {
+  content: ""; flex: 0 0 auto; width: 5px; height: 20px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--cb-sun), var(--cb-primary));
+}
+
+/* ---------- Seksi form terkait ---------- */
+.container-traceability .tr-section { min-width: 0; max-width: 100%; margin-top: var(--page-gap); overflow: hidden; }
+.container-traceability .tr-section-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, rgba(52, 195, 198, .20), rgba(255, 255, 255, 0) 75%);
+  border-bottom: 1px solid rgba(15, 157, 154, .14);
+}
+.container-traceability .tr-section-title { display: flex; align-items: center; gap: 10px; color: var(--cb-ink); font-size: 15px; font-weight: 800; }
+.container-traceability .tr-section-icon {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--cb-primary), var(--cb-primary-light));
+  border-radius: 10px; color: #fff; font-size: 19px;
+  box-shadow: 0 4px 10px rgba(15, 157, 154, .28);
+}
+.container-traceability .tr-section-body { padding: 22px 24px; }
+
+.container-traceability .metal-info {
+  display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 18px; padding: 14px 18px;
+  background: var(--cb-tint-soft); border: 1px solid var(--cb-border); border-radius: var(--r-sm);
+  color: var(--cb-text); font-size: 13px;
+}
+.container-traceability .metal-info strong { color: var(--cb-ink); }
+
+/* ---------- Lipat/buka (details) ---------- */
+.container-traceability .tr-fold {
+  min-width: 0; max-width: 100%; margin-bottom: 14px; overflow: hidden;
+  background: rgba(255, 255, 255, .7); border: 1px solid var(--c-line); border-radius: var(--r-md);
+}
+.container-traceability .tr-fold:last-child { margin-bottom: 0; }
+.container-traceability .tr-fold > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 20px; background: var(--cb-tint-soft); list-style: none; cursor: pointer;
+  color: var(--cb-ink); font-size: 13.5px; font-weight: 700; transition: background-color .15s;
+}
+.container-traceability .tr-fold > summary::-webkit-details-marker { display: none; }
+.container-traceability .tr-fold > summary:hover { background: var(--cb-tint); }
+.container-traceability .tr-fold > summary:focus-visible { outline: 3px solid rgba(15, 157, 154, .35); outline-offset: -3px; }
+.container-traceability .tr-fold-title { display: flex; align-items: center; gap: 10px; }
+.container-traceability .tr-fold-title i { color: var(--cb-primary); font-size: 18px; }
+.container-traceability .tr-fold-title small { color: var(--cb-muted); font-weight: 600; }
+.container-traceability .tr-fold-side { display: flex; align-items: center; gap: 10px; }
+.container-traceability .tr-chevron { color: var(--cb-muted); font-size: 20px; transition: transform .2s; }
+.container-traceability .tr-fold[open] > summary { border-bottom: 1px solid var(--c-line); }
+.container-traceability .tr-fold[open] .tr-chevron { transform: rotate(180deg); color: var(--cb-primary); }
+.container-traceability .tr-fold-body { min-width: 0; max-width: 100%; padding: 20px; }
+.container-traceability .tr-sub-title { margin: 0 0 12px; color: var(--cb-ink); font-size: 13.5px; font-weight: 700; }
+.container-traceability .tr-sub-title i { margin-right: 6px; color: var(--cb-primary); }
+.container-traceability .tr-location { margin-bottom: 22px; }
+.container-traceability .tr-location:last-child { margin-bottom: 0; }
+
+/* ---------- Tabel (header mint seperti DataTables Bubble) ---------- */
+.container-traceability .table-wrapper {
+  width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(255, 255, 255, .4);
+  border: 1px solid var(--c-line); border-radius: var(--r-md);
+}
+.container-traceability .data-table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 13px; }
+.container-traceability .data-table th,
+.container-traceability .data-table td {
+  padding: 12px 16px; line-height: 1.5; text-align: left; vertical-align: middle;
+  border: 0; border-bottom: 1px solid #E1EEF1;
+}
+.container-traceability .data-table th {
+  background: var(--shell-bg-h); color: var(--shell-text);
+  border-bottom: 2px solid var(--shell-accent);
+  font-size: 12px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap;
+}
+.container-traceability .data-table th small { display: block; margin-top: 2px; color: var(--shell-accent); font-size: 10.5px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.container-traceability .data-table td { background: rgba(255, 255, 255, .55); color: var(--cb-text); }
+.container-traceability .data-table td:first-child { color: var(--cb-ink); font-weight: 700; }
+.container-traceability .data-table tbody tr:last-child td { border-bottom: 0; }
+.container-traceability .data-table tbody tr:nth-child(even) td { background: rgba(238, 248, 250, .6); }
+.container-traceability .data-table tbody tr:hover td { background: rgba(52, 195, 198, .16); }
+
+.container-traceability .text-center { text-align: center !important; }
+.container-traceability .tr-ok { color: var(--c-success); font-weight: 700; }
+.container-traceability .tr-bad { color: var(--c-danger); font-weight: 700; }
+.container-traceability .temperature-table th,
+.container-traceability .temperature-table td { text-align: center; }
+.container-traceability .temperature-table .temperature-time { background: var(--cb-tint) !important; color: var(--cb-ink); font-weight: 800; }
+
+/* ---------- Filter suhu ---------- */
+.container-traceability .temperature-filter { margin-bottom: 16px; padding: 14px 16px; background: var(--cb-tint-soft); border: 1px solid var(--cb-border); border-radius: var(--r-md); }
+.container-traceability .temperature-filter-group { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+.container-traceability .temperature-filter-item { flex: 1; min-width: 150px; }
+.container-traceability .temperature-filter-item label { display: block; margin-bottom: 6px; color: var(--cb-ink); font-size: 12.5px; font-weight: 700; }
+.container-traceability .temperature-filter-item .form-control,
+.container-traceability .temperature-filter-button .btn { height: 38px; font-size: 13px; }
+.container-traceability .temperature-filter-button .btn { width: 44px; padding: 0; }
+
+/* ---------- DataTables ---------- */
+#traceabilityTable { width: 100% !important; table-layout: fixed; border: 0; }
+#traceabilityTable > thead { display: none; }
+#traceabilityTable > tbody > tr { background: transparent !important; }
+#traceabilityTable > tbody > tr > td {
+  min-width: 0; max-width: 100%; padding: 0 !important; overflow-x: auto;
+  vertical-align: top; border: 0 !important; background: transparent !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.container-traceability .dataTables_wrapper { width: 100%; margin: 0; padding: 0; }
+.container-traceability .tr-toolbar,
+.container-traceability .tr-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.container-traceability .tr-toolbar {
+  margin-bottom: var(--page-gap); padding: 12px 18px;
+  background: var(--cb-glass); border: 1px solid var(--cb-glass-border);
+  border-radius: 14px; box-shadow: var(--sh-sm);
+}
+.container-traceability .tr-footer { margin-top: 22px; }
+.container-traceability .tr-toolbar .dataTables_length,
+.container-traceability .tr-toolbar .dataTables_filter,
+.container-traceability .tr-footer .dataTables_info,
+.container-traceability .tr-footer .dataTables_paginate {
+  float: none !important; margin: 0 !important; padding: 0 !important; text-align: left !important;
+}
+.container-traceability .tr-toolbar label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--cb-ink); font-size: 13px; font-weight: 700; }
+.container-traceability .tr-toolbar input,
+.container-traceability .tr-toolbar select,
+.container-traceability .dataTables_wrapper .dataTables_filter input,
+.container-traceability .dataTables_wrapper .dataTables_length select {
+  height: 36px; margin: 0 !important; padding: 0 12px;
+  background-color: rgba(255, 255, 255, .92); border: 1px solid var(--cb-border); border-radius: 10px;
+  color: var(--cb-text); font-size: 13px;
+}
+.container-traceability .tr-toolbar input:focus,
+.container-traceability .tr-toolbar select:focus {
+  outline: none; border-color: var(--cb-primary); box-shadow: 0 0 0 3px rgba(15, 157, 154, .18);
+}
+.container-traceability .tr-toolbar .dataTables_filter input { min-width: 240px; }
+.container-traceability .dataTables_wrapper .dataTables_info { color: var(--cb-muted); font-size: 13px; }
+
+.container-traceability .dataTables_wrapper .dataTables_paginate .paginate_button {
+  min-width: 34px; height: 34px; margin: 0 2px !important; padding: 0 12px !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .88) !important; border: 1px solid var(--cb-border) !important; border-radius: 8px !important;
+  box-shadow: none !important; color: var(--cb-text) !important; font-size: 13px; font-weight: 600;
+}
+.container-traceability .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: var(--cb-tint-soft) !important; border-color: var(--cb-primary) !important; color: var(--cb-primary) !important;
+}
+.container-traceability .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.container-traceability .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: linear-gradient(135deg, var(--cb-primary), var(--cb-primary-light)) !important;
+  border-color: transparent !important; color: #fff !important;
+}
+.container-traceability .dataTables_wrapper .dataTables_paginate .paginate_button.disabled { opacity: .5; pointer-events: none; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1100px) {
+  .container-traceability .search-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .container-traceability .form-group-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .container-traceability .detail-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 800px) {
+  .container-traceability .search-grid { grid-template-columns: 1fr; }
+  .container-traceability .tr-actions .btn { flex: 1; }
+  .container-traceability .tr-toolbar .dataTables_filter,
+  .container-traceability .tr-toolbar .dataTables_filter label { width: 100%; }
+  .container-traceability .tr-toolbar .dataTables_filter input { min-width: 0; width: 100%; }
+}
+@media (max-width: 767px) {
+  .container.container-traceability { padding-left: .75rem; padding-right: .75rem; }
+}
+@media (max-width: 600px) {
+  .container-traceability .page-head { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+  .container-traceability .page-head-icon { width: 36px; height: 36px; flex-basis: 36px; font-size: 22px; }
+  .container-traceability .page-title { font-size: 16px; }
+  .container-traceability .page-head .btn-group { width: 100%; flex-direction: row; }
+  .container-traceability .page-head .btn-group .btn { flex: 1; }
+  .container-traceability .search-card { padding: 20px; }
+  .container-traceability .btn-group { flex-direction: column; }
+  .container-traceability .btn-group .btn { width: 100%; }
+  .container-traceability .detail-grid { grid-template-columns: 1fr; }
+  .container-traceability .trace-header { flex-direction: column; padding: 18px; }
+  .container-traceability .trace-body,
+  .container-traceability .tr-section-body { padding: 16px; }
+  .container-traceability .temperature-filter-group { flex-direction: column; align-items: stretch; }
+  .container-traceability .temperature-filter-button .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container-traceability * { transition: none !important; }
+}
